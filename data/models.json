@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "1.1.0",
-    "last_updated": "2026-12-02",
+    "last_updated": "2026-12-09",
     "schema_version": "1.1",
     "definition_doc": "docs/classification-definitions.md"
   },
@@ -1045,6 +1045,91 @@
         }
       ],
       "checked_on": "2026-12-02"
+    },
+    {
+      "id": "qat-sam-v3",
+      "name": "QAT-SAM (arXiv v3)",
+      "parent_ids": [
+        "sam2-1-hiera-b-plus",
+        "sam3"
+      ],
+      "kind": "SAM系列の量子化対応学習研究",
+      "weights": "SAM 2.1-T/S/B+ と SAM 3画像エンコーダの事前学習重みから開始し、全アーキテクチャへ量子化対応学習を適用。W2A4/W2A2の量子化重みは元チェックポイントをそのまま使うものではない。論文内に公開コードやチェックポイントのリンクは確認できない。",
+      "description": "AVRC と LSC を用いた2-bit重み量子化研究。arXiv v3は2026-12-04公開（初回投稿2025-06-11）。SA-1B約8%、SA-V約45%のサブセットで評価。論文は動画J&FとCOCO mIoUの改善を報告するが、W2カーネル未提供のためFPSではなくBitOPsを報告（SAM2.1-B+でFP16比W2A2 6.7倍、W2A4 6.2倍）。",
+      "sources": [
+        {
+          "label": "論文と発表履歴",
+          "url": "https://arxiv.org/abs/2506.09782"
+        },
+        {
+          "label": "v3本文・学習と計測条件",
+          "url": "https://arxiv.org/html/2506.09782v3"
+        }
+      ],
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "d2-sam3",
+      "name": "D²-SAM3",
+      "parent_ids": [
+        "sam3"
+      ],
+      "kind": "Cross-domain few-shot適応研究",
+      "weights": "SAM 3本体は凍結し、注釈付き参照からカテゴリごとに約8.2Kの追加パラメータだけを適応。論文内で公開コードや派生チェックポイントのリンクは確認できない。",
+      "description": "未見ドメイン向けfew-shot画像セグメンテーション。arXiv初回投稿は2026-12-02。ISICの1-shot効率評価では3カテゴリの参照適応が計約2分（約35秒/カテゴリ）、600画像の推論が5分と報告される。論文の該当箇所に計測GPUは記載されていない。",
+      "sources": [
+        {
+          "label": "論文と発表日",
+          "url": "https://arxiv.org/abs/2612.03468"
+        },
+        {
+          "label": "本文・重みと効率評価",
+          "url": "https://arxiv.org/html/2612.03468v1"
+        }
+      ],
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "samvas",
+      "name": "SAMVAS",
+      "parent_ids": [
+        "sam2-1-hiera-b-plus"
+      ],
+      "kind": "動画amodal segmentation追加学習研究",
+      "weights": "SAM 2.1 Hiera-B+から開始。画像エンコーダの元重みは凍結しattention層にLoRAを追加、mask decoderは全層fine-tune、prompt encoderとmemory systemは凍結。公開チェックポイントやコードは確認できない。",
+      "description": "動画amodal segmentation（遮蔽部を含む全体形状）向けのSAM 2.1適応。arXiv初回投稿は2026-12-03。単一NVIDIA RTX 6000 Ada、seed 42、10 epochs、AdamW（LR 1e-4、weight decay 0.1）、LoRA rank 64 / alpha 128、512×512入力で学習。MOVI-B/DとKITTIの注釈済みフレーム上でfull/occluded mask mIoUを評価し、FPSは報告していない。",
+      "sources": [
+        {
+          "label": "論文と発表日",
+          "url": "https://arxiv.org/abs/2612.04970"
+        },
+        {
+          "label": "本文・重みと実験条件",
+          "url": "https://arxiv.org/html/2612.04970"
+        }
+      ],
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "efficienttam-ti-512x512-onnx",
+      "name": "EfficientTAM-Ti 512×512 ONNX bundle (Kubrick)",
+      "parent_ids": [
+        "efficienttam-ti-512x512-pt"
+      ],
+      "kind": "ONNX推論実装・配布",
+      "weights": "EfficientTAM公式Tiチェックポイントを元にONNXへエクスポートした配布物で、新たな学習済み重みではない。5つのONNXセッションをFP32（約77 MB）またはFP16（約40 MB）で配布。エクスポートには上流チェックポイントが必要。",
+      "description": "Kubrick Tracking向けの512×512画像エンコーダを含む追跡bundle。CPU、CoreML、CUDA、TensorRTで使えるとしている。Hugging Face掲載日は2026-05-23。再現手順と推論APIは公開されているが、FPSなどの比較ベンチマークは記載されていない。",
+      "sources": [
+        {
+          "label": "Hugging Face model card・構成と重みの扱い",
+          "url": "https://huggingface.co/egordm/efficienttam-ti-512"
+        },
+        {
+          "label": "エクスポート実装・ランタイム案内",
+          "url": "https://github.com/egordm/kubrick-tracking"
+        }
+      ],
+      "checked_on": "2026-12-09"
     }
   ],
   "communities": [
@@ -1053,8 +1138,8 @@
         "efficienttam-vit-ti",
         "efficienttam-vit-s"
       ],
-      "checked_on": "2026-12-02",
-      "description": "公式GitHubで845スター、47フォーク、未解決のIssueが24件。",
+      "checked_on": "2026-12-09",
+      "description": "公式GitHubで846スター、47フォーク、未解決Issueが24件。2026-12-03〜09に新規Issue／PRは0件。",
       "sources": [
         {
           "label": "公式GitHub",
@@ -1071,6 +1156,86 @@
         {
           "label": "チェックポイントの違い",
           "url": "https://github.com/yformer/EfficientTAM/issues/12"
+        }
+      ]
+    },
+    {
+      "model_ids": [
+        "sam2-hiera-b-plus",
+        "sam2-1-hiera-b-plus"
+      ],
+      "checked_on": "2026-12-09",
+      "description": "公式GitHubで20,311スター、2,623フォーク、未解決Issue 423件、open PR 76件。2026-12-03〜09は新規Issue 0件、SA-V評価ツールの改善を扱うopen PRが7件（#785〜791、未マージ）。",
+      "sources": [
+        {
+          "label": "SAM 2公式GitHub・統計",
+          "url": "https://github.com/facebookresearch/sam2"
+        },
+        {
+          "label": "SA-V評価PR #785",
+          "url": "https://github.com/facebookresearch/sam2/pull/785"
+        },
+        {
+          "label": "SA-V評価PR #786",
+          "url": "https://github.com/facebookresearch/sam2/pull/786"
+        },
+        {
+          "label": "SA-V評価PR #787",
+          "url": "https://github.com/facebookresearch/sam2/pull/787"
+        },
+        {
+          "label": "SA-V評価PR #788",
+          "url": "https://github.com/facebookresearch/sam2/pull/788"
+        },
+        {
+          "label": "SA-V評価PR #789",
+          "url": "https://github.com/facebookresearch/sam2/pull/789"
+        },
+        {
+          "label": "SA-V評価PR #790",
+          "url": "https://github.com/facebookresearch/sam2/pull/790"
+        },
+        {
+          "label": "SA-V評価PR #791",
+          "url": "https://github.com/facebookresearch/sam2/pull/791"
+        }
+      ]
+    },
+    {
+      "model_ids": [
+        "sam3",
+        "sam3-1"
+      ],
+      "checked_on": "2026-12-09",
+      "description": "公式GitHubで12,494スター、1,903フォーク、未解決Issue 306件、open PR 93件。2026-12-03〜09に新規open Issueが6件（#672〜677：HFアクセス再審査5件、SAM 3.1動画処理のCUDAメモリエラー1件）、新規PRは0件。",
+      "sources": [
+        {
+          "label": "SAM 3公式GitHub・統計",
+          "url": "https://github.com/facebookresearch/sam3"
+        },
+        {
+          "label": "Issue #672・CUDAエラー",
+          "url": "https://github.com/facebookresearch/sam3/issues/672"
+        },
+        {
+          "label": "Issue #673・アクセス再審査",
+          "url": "https://github.com/facebookresearch/sam3/issues/673"
+        },
+        {
+          "label": "Issue #674・アクセス再審査",
+          "url": "https://github.com/facebookresearch/sam3/issues/674"
+        },
+        {
+          "label": "Issue #675・アクセス再審査",
+          "url": "https://github.com/facebookresearch/sam3/issues/675"
+        },
+        {
+          "label": "Issue #676・アクセス再審査",
+          "url": "https://github.com/facebookresearch/sam3/issues/676"
+        },
+        {
+          "label": "Issue #677・アクセス再審査",
+          "url": "https://github.com/facebookresearch/sam3/issues/677"
         }
       ]
     }
