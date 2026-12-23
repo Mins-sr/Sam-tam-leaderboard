@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "1.1.0",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-23",
     "schema_version": "1.1",
     "definition_doc": "docs/classification-definitions.md"
   },
@@ -1227,7 +1227,7 @@
       ],
       "kind": "公式チェックポイント",
       "weights": "Metaがsam2.1_hiera_tiny.ptとmodel.safetensorsを配布。Tiny用の設定と組み合わせる。",
-      "description": "2024-09-29に公開されたSAM 2.1のTiny構成（38.9Mパラメータ）。",
+      "description": "2024-09-29に公開されたSAM 2.1のTiny構成（38.9Mパラメータ）。2026-12-17に設定差の報告あり。Hugging Faceの同一リビジョンでYAMLのfeat_sizesは[32, 32]、config.jsonのmemory_attention_rope_feat_sizesは[64, 64]。GitHubのYAMLは[64, 64]。出力への影響は未確認。",
       "sources": [
         {
           "label": "Meta・構成別の公開日と仕様",
@@ -1236,9 +1236,25 @@
         {
           "label": "Meta・配布ファイル",
           "url": "https://huggingface.co/facebook/sam2.1-hiera-tiny/tree/de431c4043854a71d8101e17995dfe596bf101a5"
+        },
+        {
+          "label": "配布YAML",
+          "url": "https://huggingface.co/facebook/sam2.1-hiera-tiny/blob/de431c4043854a71d8101e17995dfe596bf101a5/sam2.1_hiera_t.yaml"
+        },
+        {
+          "label": "Transformers設定",
+          "url": "https://huggingface.co/facebook/sam2.1-hiera-tiny/blob/de431c4043854a71d8101e17995dfe596bf101a5/config.json"
+        },
+        {
+          "label": "公式GitHubのYAML",
+          "url": "https://github.com/facebookresearch/sam2/blob/2b90b9f5ceec907a1c18123530e92e794ad901a4/sam2/configs/sam2.1/sam2.1_hiera_t.yaml"
+        },
+        {
+          "label": "設定差の報告 #796",
+          "url": "https://github.com/facebookresearch/sam2/issues/796"
         }
       ],
-      "checked_on": "2026-12-16",
+      "checked_on": "2026-12-23",
       "group": "SAM 2.1系列の公式チェックポイント（サイズ別）"
     },
     {
@@ -1324,7 +1340,7 @@
       ],
       "kind": "コミュニティ版の推論実装",
       "weights": "SAM 2／2.1の既存重みを利用。MP4の読み込みにPyAVを使い、CPU・MPSでメモリを読む際にデータ型を合わせる。",
-      "description": "2026-12-10に提案され、確認時点で公式には未マージ。提案者がM3 ProとPyTorch 2.14.1、公式2.1 Tinyで検証。2つの対象を追跡したMP4でCPUとMPSのマスク間の最小IoUは0.999951。入力解像度・演算精度・FPSは未確認。",
+      "description": "2026-12-10に提案され、確認時点で公式には未マージ。提案者のフォークで利用可能。提案者がM3 ProとPyTorch 2.14.1、公式2.1 Tinyで検証。2つの対象を追跡したMP4でCPUとMPSのマスク間の最小IoUは0.999951。入力解像度・演算精度・FPSは未確認。",
       "sources": [
         {
           "label": "公式リポジトリのPR・比較条件",
@@ -1335,7 +1351,7 @@
           "url": "https://github.com/sealad886/sam2/tree/ae03e6560ac67734a42840cc519867ad5ef8f656"
         }
       ],
-      "checked_on": "2026-12-16",
+      "checked_on": "2026-12-23",
       "group": "SAM 2／2.1共通の推論実装"
     },
     {
@@ -1484,13 +1500,13 @@
     },
     {
       "id": "streuobst-sam2-1-25cm",
-      "name": "Streuobst · 25 cm/画素",
+      "name": "Streuobst v2.0 · 25 cm/画素",
       "parent_ids": [
         "sam2-1-hiera-base-plus-weights"
       ],
       "kind": "航空写真向け追加学習",
       "weights": "公式Hiera-B+の画像エンコーダのみを地上解像度25 cm/画素の航空写真で追加学習。プロンプトエンコーダとマスクデコーダは元の重みを維持。",
-      "description": "Hugging Faceのリポジトリ作成は2026-11-18、更新は2026-12-09。1024角（地上256 m四方）のタイル全体を枠で指定し、果樹園を抽出。配布元の2025年画像による条件選定用地域（113 km²）の集計IoUは0.601。Tesla V100、学習はFP16混合精度、評価時の精度設定は未確認。",
+      "description": "2026-12-06公開のv2.0。1024角（地上256 m四方）のタイル全体を枠で指定し、果樹園を抽出。配布元の2025年画像による条件選定用地域（113 km²）の集計IoUは0.601。Tesla V100、学習はFP16混合精度、評価時の精度設定は未確認。",
       "sources": [
         {
           "label": "配布元のモデルカード",
@@ -1499,19 +1515,23 @@
         {
           "label": "配布ファイルと履歴",
           "url": "https://huggingface.co/aai-institute/streuobst-sam2.1-25cm/tree/070e74a03ac1cf59e29134811f8523f71a05260b"
+        },
+        {
+          "label": "配布元による版別の公開日・比較",
+          "url": "https://huggingface.co/aai-institute/streuobst-sam2.1-25cm/blob/328069d32d587eb0e74ff8accbabadcd39fcbc5e/README.md"
         }
       ],
-      "checked_on": "2026-12-16"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "streuobst-sam2-1-50cm",
-      "name": "Streuobst · 50 cm/画素",
+      "name": "Streuobst v2.0 · 50 cm/画素",
       "parent_ids": [
         "sam2-1-hiera-base-plus-weights"
       ],
       "kind": "航空写真向け追加学習",
       "weights": "公式Hiera-B+の画像エンコーダのみを地上解像度50 cm/画素の航空写真で追加学習。プロンプトエンコーダとマスクデコーダは元の重みを維持。",
-      "description": "Hugging Faceのリポジトリ作成は2026-11-18、更新は2026-12-09。1024角（地上512 m四方）のタイル全体を枠で指定し、果樹園を抽出。配布元の2025年画像による条件選定用地域（113 km²）の集計IoUは0.595。Tesla V100、学習はFP16混合精度、評価時の精度設定は未確認。",
+      "description": "2026-12-06公開のv2.0。1024角（地上512 m四方）のタイル全体を枠で指定し、果樹園を抽出。配布元の2025年画像による条件選定用地域（113 km²）の集計IoUは0.595。Tesla V100、学習はFP16混合精度、評価時の精度設定は未確認。",
       "sources": [
         {
           "label": "配布元のモデルカード",
@@ -1524,9 +1544,13 @@
         {
           "label": "共通の学習条件",
           "url": "https://huggingface.co/aai-institute/streuobst-sam2.1-25cm/blob/070e74a03ac1cf59e29134811f8523f71a05260b/README.md"
+        },
+        {
+          "label": "配布元による版別の公開日・比較",
+          "url": "https://huggingface.co/aai-institute/streuobst-sam2.1-50cm/blob/34624ac11992c20b75e4c4de3f34a78859d4a656/README.md"
         }
       ],
-      "checked_on": "2026-12-16"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "macrotome-sam2-1",
@@ -1595,18 +1619,18 @@
       ],
       "kind": "Apple Silicon向けMLX変換",
       "weights": "公式sam3.ptから対話用のプロンプトエンコーダ、マスクデコーダ、no_mem_embedを取り出し、追加学習なしでMLXのFP32形式に変換。",
-      "description": "Hugging Faceのリポジトリ作成は2026-11-03、更新は2026-12-15。別配布の画像モデルに点・枠・マスク入力を追加する重み。動画追跡用の一式は含まない。処理速度は未確認。",
+      "description": "Hugging Faceのリポジトリ作成は2026-11-03、更新は2026-12-21。配布元が医療画像3枚の同じ特徴量に対し、点・枠・両方の入力でPyTorch版と照合。マスクの差は最大1画素。計測端末、入力解像度、推論時の演算精度は未確認。変換の検証に限られ、医療用途の精度は未検証。",
       "sources": [
         {
           "label": "配布元のモデルカード",
-          "url": "https://huggingface.co/MedMLX/sam3-interactive/blob/154071b0690efb388e0ae91fe29111ad4d05ad6f/README.md"
+          "url": "https://huggingface.co/MedMLX/sam3-interactive/blob/ed07cb2ab74e8bc8db7e41f5df915b0843a1ec18/README.md"
         },
         {
-          "label": "配布ファイルと履歴",
-          "url": "https://huggingface.co/MedMLX/sam3-interactive/tree/154071b0690efb388e0ae91fe29111ad4d05ad6f"
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/MedMLX/sam3-interactive/tree/ed07cb2ab74e8bc8db7e41f5df915b0843a1ec18"
         }
       ],
-      "checked_on": "2026-12-16"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "braid-sam3-1-w4a4",
@@ -1670,6 +1694,634 @@
         }
       ],
       "checked_on": "2026-12-16"
+    },
+    {
+      "id": "openvino-efficienttam-ti-512-fp16",
+      "name": "OpenVINO · EfficientTAM-Ti 512×512 FP16",
+      "parent_ids": [
+        "efficienttam-ti-512x512-pt"
+      ],
+      "kind": "動画向けOpenVINO IR変換",
+      "weights": "公式のefficienttam_ti_512x512.ptを5つのOpenVINO IRに変換し、重みをFP16で保存。メモリ管理、フレーム選択、マスク後処理には上流のPyTorch実装を使う。",
+      "description": "2026-12-18にOpenVINOが配布。5つの.binは合計約36.78 MB。OpenVINO 2026.5以降向け。配布例はCPU／GPUで点・マスク入力に対応。枠入力とNPUは非対応。追跡FPSと精度は未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/OpenVINO/efficienttam-ti-512x512-fp16-ov/blob/abc8abc91a04a78010db01b089e4e9006c0c9ed0/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/OpenVINO/efficienttam-ti-512x512-fp16-ov/tree/abc8abc91a04a78010db01b089e4e9006c0c9ed0"
+        },
+        {
+          "label": "動画推論の接続コード",
+          "url": "https://huggingface.co/OpenVINO/efficienttam-ti-512x512-fp16-ov/blob/abc8abc91a04a78010db01b089e4e9006c0c9ed0/ov_efficienttam.py"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "openvino-efficienttam-ti-512-int8",
+      "name": "OpenVINO · EfficientTAM-Ti 512×512 INT8",
+      "parent_ids": [
+        "efficienttam-ti-512x512-pt"
+      ],
+      "kind": "動画向け事後量子化",
+      "weights": "公式Ti・512版をNNCF 3.4.0で事後量子化。DAVIS 2017の学習用動画8本で校正し、画像・メモリエンコーダとメモリアテンションの重み・活性値をINT8化。プロンプトエンコーダとマスクデコーダはFP16を維持。",
+      "description": "2026-12-18にOpenVINOが配布。5つの.binは合計約24.42 MB。OpenVINO 2026.5以降向け。配布例はCPU／GPUで点・マスク入力に対応。枠入力とNPUは非対応。追跡FPSと精度は未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/OpenVINO/efficienttam-ti-512x512-int8-ov/blob/b06870292f1bfae21e3aad4d60b25d25577c90af/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/OpenVINO/efficienttam-ti-512x512-int8-ov/tree/b06870292f1bfae21e3aad4d60b25d25577c90af"
+        },
+        {
+          "label": "動画推論の接続コード",
+          "url": "https://huggingface.co/OpenVINO/efficienttam-ti-512x512-int8-ov/blob/b06870292f1bfae21e3aad4d60b25d25577c90af/ov_efficienttam.py"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "streuobst-sam2-1-25cm-v2-1",
+      "name": "Streuobst v2.1 · 25 cm/画素",
+      "parent_ids": [
+        "streuobst-sam2-1-25cm"
+      ],
+      "kind": "航空写真向け追加学習",
+      "weights": "SAM 2.1 Hiera-B+由来の25 cm/画素版v2.0から画像エンコーダを追加学習。ぼかしや鮮鋭化、JPEG再圧縮を加えた航空写真を使用。",
+      "description": "2026-12-18公開。配布元の2025年画像・条件選定用地域113 km²で、1024×1024のタイル全体を枠指定。集計IoUはv2.0の0.601から0.608に変化。Tesla V100、学習はFP16混合精度。評価時の演算精度は未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/aai-institute/streuobst-sam2.1-25cm/blob/328069d32d587eb0e74ff8accbabadcd39fcbc5e/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/aai-institute/streuobst-sam2.1-25cm/tree/328069d32d587eb0e74ff8accbabadcd39fcbc5e"
+        },
+        {
+          "label": "学習元・重みの照合値・評価",
+          "url": "https://huggingface.co/aai-institute/streuobst-sam2.1-25cm/blob/328069d32d587eb0e74ff8accbabadcd39fcbc5e/metadata.json"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "streuobst-sam2-1-50cm-v2-1",
+      "name": "Streuobst v2.1 · 50 cm/画素",
+      "parent_ids": [
+        "streuobst-sam2-1-50cm"
+      ],
+      "kind": "航空写真向け追加学習",
+      "weights": "SAM 2.1 Hiera-B+由来の50 cm/画素版v2.0から画像エンコーダを追加学習。ぼかしや鮮鋭化、JPEG再圧縮を加えた航空写真を使用。",
+      "description": "2026-12-18公開。配布元の2025年画像・条件選定用地域113 km²で、1024×1024のタイル全体を枠指定。集計IoUはv2.0の0.595から0.593に変化。Tesla V100、学習はFP16混合精度。評価時の演算精度は未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/aai-institute/streuobst-sam2.1-50cm/blob/34624ac11992c20b75e4c4de3f34a78859d4a656/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/aai-institute/streuobst-sam2.1-50cm/tree/34624ac11992c20b75e4c4de3f34a78859d4a656"
+        },
+        {
+          "label": "学習元・重みの照合値・評価",
+          "url": "https://huggingface.co/aai-institute/streuobst-sam2.1-50cm/blob/34624ac11992c20b75e4c4de3f34a78859d4a656/metadata.json"
+        },
+        {
+          "label": "共通の学習条件",
+          "url": "https://huggingface.co/aai-institute/streuobst-sam2.1-25cm/blob/328069d32d587eb0e74ff8accbabadcd39fcbc5e/README.md"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "fastforks-sam2-1-tiny-fp16",
+      "name": "FastForks · Tiny FP16（初期配布）",
+      "parent_ids": [
+        "sam2-1-hiera-tiny-weights"
+      ],
+      "kind": "混合精度への変換",
+      "weights": "公式のsam2.1_hiera_tiny.ptを再学習なしで変換。浮動小数点テンソル471個のうち64個をFP16化し、正規化統計や位置埋め込みなどをFP32に保持。",
+      "description": "2026-12-07にHugging Faceに掲載。safetensorsは約105.35 MB。12月17日に公開された動画向けの別ファイルとは変換範囲が異なる。追跡速度は未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-tiny-fp16/blob/e6ae1c6435115c48f36ff468cb1e172833e18c0a/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-tiny-fp16/tree/e6ae1c6435115c48f36ff468cb1e172833e18c0a"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "fastforks-sam2-1-tiny-video-fp16",
+      "name": "FastForks · Tiny Video FP16",
+      "parent_ids": [
+        "sam2-1-hiera-tiny-weights"
+      ],
+      "kind": "動画追跡用の混合精度変換",
+      "weights": "公式のsam2.1_hiera_tiny.ptを再学習なしで変換。ベクトルと精度の影響を受けやすい一部のテンソルはFP32を維持。safetensorsは約90.74 MB。",
+      "description": "2026-12-17公開。配布元がRTX 5060 Ti、CUDA FP16で公式重みを読み込んだ結果と比較。DAVISのbike-packingで先頭フレームにマスク・枠を指定し、6フレーム・2対象のマスク、ロジット、物体スコアが一致。解像度とFPSは未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-tiny-video-fp16/blob/5e2610f497b4db8f7123f74a6532f4f91903f616/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-tiny-video-fp16/tree/5e2610f497b4db8f7123f74a6532f4f91903f616"
+        },
+        {
+          "label": "変換元の照合値",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-tiny-video-fp16/blob/5e2610f497b4db8f7123f74a6532f4f91903f616/config.json"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "fastforks-sam2-1-small-fp16",
+      "name": "FastForks · Small FP16（初期配布）",
+      "parent_ids": [
+        "sam2-1-hiera-small-weights"
+      ],
+      "kind": "混合精度への変換",
+      "weights": "公式のsam2.1_hiera_small.ptを再学習なしで変換。浮動小数点テンソル519個のうち63個をFP16化し、正規化統計や位置埋め込みなどをFP32に保持。",
+      "description": "2026-12-07にHugging Faceに掲載。safetensorsは約134.92 MB。12月17日に公開された動画向けの別ファイルとは変換範囲が異なる。追跡速度は未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-small-fp16/blob/27fdecd306e68d2d033606d6b42e53162ae462dc/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-small-fp16/tree/27fdecd306e68d2d033606d6b42e53162ae462dc"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "fastforks-sam2-1-small-video-fp16",
+      "name": "FastForks · Small Video FP16",
+      "parent_ids": [
+        "sam2-1-hiera-small-weights"
+      ],
+      "kind": "動画追跡用の混合精度変換",
+      "weights": "公式のsam2.1_hiera_small.ptを再学習なしで変換。ベクトルと精度の影響を受けやすい一部のテンソルはFP32を維持。safetensorsは約109.09 MB。",
+      "description": "2026-12-17公開。配布元がRTX 5060 Ti、CUDA FP16で公式重みを読み込んだ結果と比較。DAVISのbike-packingで先頭フレームにマスク・枠を指定し、6フレーム・2対象のマスク、ロジット、物体スコアが一致。解像度とFPSは未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-small-video-fp16/blob/a6c79927833cee1f4af272651cf6d8e909decb3a/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-small-video-fp16/tree/a6c79927833cee1f4af272651cf6d8e909decb3a"
+        },
+        {
+          "label": "変換元の照合値",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-small-video-fp16/blob/a6c79927833cee1f4af272651cf6d8e909decb3a/config.json"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "fastforks-sam2-1-base-plus-fp16",
+      "name": "FastForks · Base+ FP16（初期配布）",
+      "parent_ids": [
+        "sam2-1-hiera-base-plus-weights"
+      ],
+      "kind": "混合精度への変換",
+      "weights": "公式のsam2.1_hiera_base_plus.ptを再学習なしで変換。浮動小数点テンソル615個のうち61個をFP16化し、正規化統計や位置埋め込みなどをFP32に保持。",
+      "description": "2026-12-08にHugging Faceに掲載。safetensorsは約251.04 MB。12月17日に公開された動画向けの別ファイルとは変換範囲が異なる。追跡速度は未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-base-plus-fp16/blob/94d6bda00dc07347667bed257a5ba49c3d985966/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-base-plus-fp16/tree/94d6bda00dc07347667bed257a5ba49c3d985966"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "fastforks-sam2-1-base-plus-video-fp16",
+      "name": "FastForks · Base+ Video FP16",
+      "parent_ids": [
+        "sam2-1-hiera-base-plus-weights"
+      ],
+      "kind": "動画追跡用の混合精度変換",
+      "weights": "公式のsam2.1_hiera_base_plus.ptを再学習なしで変換。ベクトルと精度の影響を受けやすい一部のテンソルはFP32を維持。safetensorsは約213.13 MB。",
+      "description": "2026-12-17公開。配布元がRTX 5060 Ti、CUDA FP16で公式重みを読み込んだ結果と比較。DAVISのbike-packingで先頭フレームにマスク・枠を指定し、6フレーム・2対象のマスク、ロジット、物体スコアが一致。解像度とFPSは未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-base-plus-video-fp16/blob/09f457ea1d4dd9fab4bd482efaa60d3c7d4be534/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-base-plus-video-fp16/tree/09f457ea1d4dd9fab4bd482efaa60d3c7d4be534"
+        },
+        {
+          "label": "変換元の照合値",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-base-plus-video-fp16/blob/09f457ea1d4dd9fab4bd482efaa60d3c7d4be534/config.json"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "fastforks-sam2-1-large-video-fp16",
+      "name": "FastForks · Large Video FP16",
+      "parent_ids": [
+        "sam2-1-hiera-large-weights"
+      ],
+      "kind": "動画追跡用の混合精度変換",
+      "weights": "公式のsam2.1_hiera_large.ptを再学習なしで変換。ベクトルと精度の影響を受けやすい一部のテンソルはFP32を維持。safetensorsは約758.12 MB。",
+      "description": "2026-12-17公開。配布元がRTX 5060 Ti、CUDA FP16で公式重みを読み込んだ結果と比較。DAVISのbike-packingで先頭フレームにマスク・枠を指定し、6フレーム・2対象のマスク、ロジット、物体スコアが一致。解像度とFPSは未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-large-video-fp16/blob/c2fc44d96292cedcbb2e4f5f4ff15c4987a2aff8/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-large-video-fp16/tree/c2fc44d96292cedcbb2e4f5f4ff15c4987a2aff8"
+        },
+        {
+          "label": "変換元の照合値",
+          "url": "https://huggingface.co/fastforks/sam2-1-hiera-large-video-fp16/blob/c2fc44d96292cedcbb2e4f5f4ff15c4987a2aff8/config.json"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "apple-coreml-sam2-1-tiny",
+      "name": "Apple · SAM 2.1 Tiny Core ML",
+      "parent_ids": [
+        "sam2-1-hiera-tiny-weights"
+      ],
+      "kind": "Core ML変換",
+      "weights": "AppleがMetaのSAM 2.1 Hiera-TinyをFP16で変換。画像エンコーダ、プロンプトエンコーダ、マスクデコーダの3つのmlpackageを配布。",
+      "description": "2024-10-01にHugging Faceのリポジトリを作成。SAM2 Studioでの利用を案内。動画メモリ用のモデルは同梱されていない。処理速度は未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/apple/coreml-sam2.1-tiny/blob/39ae0a8a83e5e6cd196e804bf7cccc5f8171f306/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/apple/coreml-sam2.1-tiny/tree/39ae0a8a83e5e6cd196e804bf7cccc5f8171f306"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "extempo-sam2-1-tiny",
+      "name": "Extempo · SAM 2.1 Tiny",
+      "parent_ids": [
+        "apple-coreml-sam2-1-tiny"
+      ],
+      "kind": "macOS向けCore MLミラー",
+      "weights": "AppleのTiny用Core ML変換版を再配布。3つのweight.binはAppleの配布ファイルとGit LFSのSHA-256がすべて一致。",
+      "description": "2026-12-21にHugging Faceに掲載。macOS版Extempoの再生中の映像に使う「Clean Selection (Tiny, live)」向け。実行時のFPSは未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/Extempo/sam2.1-tiny/blob/468165cc1a3f0bc918e867dac5e10361c404a8b4/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/Extempo/sam2.1-tiny/tree/468165cc1a3f0bc918e867dac5e10361c404a8b4"
+        },
+        {
+          "label": "Appleの配布ファイル",
+          "url": "https://huggingface.co/apple/coreml-sam2.1-tiny/tree/39ae0a8a83e5e6cd196e804bf7cccc5f8171f306"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "apple-coreml-sam2-1-small",
+      "name": "Apple · SAM 2.1 Small Core ML",
+      "parent_ids": [
+        "sam2-1-hiera-small-weights"
+      ],
+      "kind": "Core ML変換",
+      "weights": "AppleがMetaのSAM 2.1 Hiera-SmallをFP16で変換。画像エンコーダ、プロンプトエンコーダ、マスクデコーダの3つのmlpackageを配布。",
+      "description": "2024-10-01にHugging Faceのリポジトリを作成。SAM2 Studioでの利用を案内。動画メモリ用のモデルは同梱されていない。処理速度は未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/apple/coreml-sam2.1-small/blob/883f5787eb0be35ce6965907a8bc1f5320a5a02e/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/apple/coreml-sam2.1-small/tree/883f5787eb0be35ce6965907a8bc1f5320a5a02e"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "extempo-sam2-1-small",
+      "name": "Extempo · SAM 2.1 Small",
+      "parent_ids": [
+        "apple-coreml-sam2-1-small"
+      ],
+      "kind": "macOS向けCore MLミラー",
+      "weights": "AppleのSmall用Core ML変換版を再配布。3つのweight.binはAppleの配布ファイルとGit LFSのSHA-256がすべて一致。",
+      "description": "2026-12-21にHugging Faceに掲載。macOS版Extempoの選択範囲の輪郭を整える「Clean Selection」向け。実行時のFPSは未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/Extempo/sam2.1-small/blob/85e5d68159ca56966754a5652c92c3c0633d7c26/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/Extempo/sam2.1-small/tree/85e5d68159ca56966754a5652c92c3c0633d7c26"
+        },
+        {
+          "label": "Appleの配布ファイル",
+          "url": "https://huggingface.co/apple/coreml-sam2.1-small/tree/883f5787eb0be35ce6965907a8bc1f5320a5a02e"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "hypercube-sam2-1-tiny-onnx-512",
+      "name": "Hypercube Labs · Tiny ONNX 512×512",
+      "parent_ids": [
+        "sam2-1-hiera-tiny-weights"
+      ],
+      "kind": "人物追跡用ONNX変換",
+      "weights": "配布元によると公式のsam2.1_hiera_tiny.ptを再学習なしでONNXに変換。512角の固定入力用に5グラフを配布し、フレーム間のメモリはアプリ側で管理。",
+      "description": "2026-12-22にHugging Faceに掲載。配布元が40フレームの動画で1対象を追跡し、元モデルとの平均マスクIoUは0.9999。同一入力での出力比較で、端末・演算精度・FPSは未確認。",
+      "sources": [
+        {
+          "label": "変換条件と出力の比較",
+          "url": "https://huggingface.co/hypercubelabs/sam2.1-hiera-tiny-onnx/blob/d72b4696067127eb46dae5335728eaf425a2e167/README.md"
+        },
+        {
+          "label": "解像度別の配布ファイル",
+          "url": "https://huggingface.co/hypercubelabs/sam2.1-hiera-tiny-onnx/tree/d72b4696067127eb46dae5335728eaf425a2e167/sam2.1-tiny-512"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "hypercube-sam2-1-tiny-onnx-768",
+      "name": "Hypercube Labs · Tiny ONNX 768×768",
+      "parent_ids": [
+        "sam2-1-hiera-tiny-weights"
+      ],
+      "kind": "人物追跡用ONNX変換",
+      "weights": "配布元によると公式のsam2.1_hiera_tiny.ptを再学習なしでONNXに変換。768角の固定入力用に5グラフを配布し、フレーム間のメモリはアプリ側で管理。",
+      "description": "2026-12-22にHugging Faceに掲載。配布元が40フレームの動画で1対象を追跡し、元モデルとの平均マスクIoUは0.9999。同一入力での出力比較で、端末・演算精度・FPSは未確認。",
+      "sources": [
+        {
+          "label": "変換条件と出力の比較",
+          "url": "https://huggingface.co/hypercubelabs/sam2.1-hiera-tiny-onnx/blob/d72b4696067127eb46dae5335728eaf425a2e167/README.md"
+        },
+        {
+          "label": "解像度別の配布ファイル",
+          "url": "https://huggingface.co/hypercubelabs/sam2.1-hiera-tiny-onnx/tree/d72b4696067127eb46dae5335728eaf425a2e167/sam2.1-tiny-768"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "hypercube-sam2-1-tiny-onnx-1024",
+      "name": "Hypercube Labs · Tiny ONNX 1024×1024",
+      "parent_ids": [
+        "sam2-1-hiera-tiny-weights"
+      ],
+      "kind": "人物追跡用ONNX変換",
+      "weights": "配布元によると公式のsam2.1_hiera_tiny.ptを再学習なしでONNXに変換。1024角の固定入力用に5グラフを配布し、フレーム間のメモリはアプリ側で管理。",
+      "description": "2026-12-22にHugging Faceに掲載。配布元が40フレームの動画で1対象を追跡し、元モデルとの平均マスクIoUは0.9995。同一入力での出力比較で、端末・演算精度・FPSは未確認。",
+      "sources": [
+        {
+          "label": "変換条件と出力の比較",
+          "url": "https://huggingface.co/hypercubelabs/sam2.1-hiera-tiny-onnx/blob/d72b4696067127eb46dae5335728eaf425a2e167/README.md"
+        },
+        {
+          "label": "解像度別の配布ファイル",
+          "url": "https://huggingface.co/hypercubelabs/sam2.1-hiera-tiny-onnx/tree/d72b4696067127eb46dae5335728eaf425a2e167/sam2.1-tiny-1024"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "split3dapp-sam2-onnx",
+      "name": "split3d.app · SAM 2 ONNX",
+      "parent_ids": [
+        "sam2-hiera-b-plus"
+      ],
+      "kind": "ブラウザ推論用の配布ミラー",
+      "weights": "SharpAIがONNXに変換したSAM 2のTiny・Small・Base+・Largeを再配布。各エンコーダ・デコーダの計8ファイルは、配布元が指定した上流版とGit LFSのSHA-256が一致。",
+      "description": "2026-12-21にHugging Faceに掲載。3Dモデルの部品を抽出するため、ブラウザ内でONNX Runtime Webを使用。WebGPUに加えWebAssemblyにも対応。推論速度は未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/split3dapp/sam2-onnx/blob/b78eee9ee5ddb3c63f12dd927fbc5aa9df7bf688/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/split3dapp/sam2-onnx/tree/b78eee9ee5ddb3c63f12dd927fbc5aa9df7bf688"
+        }
+      ],
+      "checked_on": "2026-12-23",
+      "group": "SAM 2系列の関連実装"
+    },
+    {
+      "id": "sithlaz-sam2-1-hiera-small",
+      "name": "sithlaz · SAM 2.1 Small ミラー",
+      "parent_ids": [
+        "sam2-1-hiera-small-weights"
+      ],
+      "kind": "チェックポイント再配布",
+      "weights": "sam2.1_hiera_small.ptとmodel.safetensorsは、両方ともMeta公式の対応ファイルとGit LFSのSHA-256が一致。",
+      "description": "2026-12-17にHugging Faceに掲載。重み2件の同一性を確認。設定ファイル全体の同一性と独自ベンチマークは未確認。",
+      "sources": [
+        {
+          "label": "再配布ファイル",
+          "url": "https://huggingface.co/sithlaz/sam2.1-hiera-small/tree/d8de10d9d79b8290dbdcb65b4901d69801ba9565"
+        },
+        {
+          "label": "Metaの配布ファイル",
+          "url": "https://huggingface.co/facebook/sam2.1-hiera-small/tree/ee5bba1d82bb8749febdf90f45e84b687142ba03"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "sam2-1-box-embedding-correction",
+      "name": "Don't Judge a Box by Its IoU",
+      "parent_ids": [
+        "sam2-1-hiera-base-plus-weights"
+      ],
+      "kind": "枠プロンプトの補正ヘッド",
+      "weights": "SAM 2.1 Hiera-B+は凍結し、枠の埋め込みを補正する約76万パラメータのヘッドをCOCOで学習。著者はH100 1枚で12,000ステップ、約1.8時間と報告。補正重みの配布は未確認。",
+      "description": "2026-12-19にarXivへ初回投稿。BREPSの10データセット、学習シード3通りで評価。対象を切り落とす手描き枠の平均マスクIoUは60.9%から70.5%に改善。評価端末、解像度、演算精度は未確認。",
+      "sources": [
+        {
+          "label": "arXiv・投稿履歴",
+          "url": "https://arxiv.org/abs/2612.32521"
+        },
+        {
+          "label": "論文本文・評価条件",
+          "url": "https://arxiv.org/html/2612.32521v1"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "awsam",
+      "name": "AwSAM",
+      "parent_ids": [
+        "sam3"
+      ],
+      "kind": "少数例を使う画像プロンプト最適化",
+      "weights": "SAM 3とC-RADIOv4の重みを凍結。推論時に参照マスクから2系統のトークンを各16個、Adamで100ステップ最適化する。専用チェックポイントの公開は未確認。",
+      "description": "2026-12-20にarXivへ初回投稿。著者のCOCO-20i fold 0、参照1枚の計測では、参照処理に平均5.456秒、対象画像1枚に平均143 ms。L40S 1枚、SAM 3は1008角、C-RADIOv4は1152角。演算精度は未確認。",
+      "sources": [
+        {
+          "label": "arXiv・投稿履歴",
+          "url": "https://arxiv.org/abs/2612.33114"
+        },
+        {
+          "label": "論文本文・評価条件",
+          "url": "https://arxiv.org/html/2612.33114v1"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "sam3-hftr",
+      "name": "SAM3-HFTR",
+      "parent_ids": [
+        "sam3"
+      ],
+      "kind": "高周波成分を復元する追加学習",
+      "weights": "SAM 3の画像エンコーダと検出器を凍結。SimpleFPN、セグメンテーションヘッド、高周波成分の復元モジュールを更新。著者のリポジトリで学習済み重みの配布は未確認。",
+      "description": "2026-12-20にarXivへ初回投稿。背景に紛れる物体や透明な物体の境界を改善する手法。著者は1008角、バッチ8、AdamWで60エポック学習し、ガラス領域のGDDテスト画像936枚でIoU 0.940と報告。GPU、演算精度、推論速度は未確認。",
+      "sources": [
+        {
+          "label": "arXiv・投稿履歴",
+          "url": "https://arxiv.org/abs/2612.33088"
+        },
+        {
+          "label": "論文本文・評価条件",
+          "url": "https://arxiv.org/html/2612.33088v1"
+        },
+        {
+          "label": "著者リポジトリ",
+          "url": "https://github.com/hby123123/SAM3-HFTR"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "sam3-imaging-cpp-gguf",
+      "name": "imaging.cpp · SAM 3 GGUF",
+      "parent_ids": [
+        "sam3"
+      ],
+      "kind": "静止画のテキスト指定用GGUF変換",
+      "weights": "MetaのSAM 3から静止画検出器とCLIPトークナイザを抽出。線形層、畳み込み層、トークン埋め込みの重みをFP16に変換。位置情報、バイアス、正規化パラメータはFP32で保存。",
+      "description": "2026-12-22にHugging Faceに掲載。英語の名詞句からインスタンス別のマスクを生成するimaging.cpp向け。動画追跡と点・枠指定は含まない。推論速度は未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/shiwano/sam3-gguf/blob/761cb3cce899aa31ff10c2c6c11d53277f0df7e7/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/shiwano/sam3-gguf/tree/761cb3cce899aa31ff10c2c6c11d53277f0df7e7"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "kitsumate-sam3-onnx",
+      "name": "Novelka · SAM 3 ONNX",
+      "parent_ids": [
+        "sam3"
+      ],
+      "kind": "テキスト指定用ONNX変換",
+      "weights": "MetaのSAM 3から画像・テキストエンコーダとデコーダを変換し、FP16、INT8、Q4の3構成を配布。INT8構成のテキストエンコーダはQ4。",
+      "description": "2026-12-17にHugging Faceに掲載。入力は1008×1008画像と32トークンのテキスト。各グラフの入出力はFP32。配布元の容量はFP16版が約1,702 MB、Q4版が約596 MB。動画追跡の性能は未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/KitsuMate/sam3-onnx/blob/389903320315beb714382641edca07e7fa5fcc0f/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/KitsuMate/sam3-onnx/tree/389903320315beb714382641edca07e7fa5fcc0f"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "data-desk-sam3-industrial",
+      "name": "Data Desk · SAM 3 industrial",
+      "parent_ids": [
+        "sam3"
+      ],
+      "kind": "衛星画像向け追加学習",
+      "weights": "SAM 3の追跡モデルを1,926件の輪郭で追加学習。画像エンコーダのブロック0〜12は固定し、13〜31、ネック、プロンプトエンコーダ、マスクデコーダを更新。学習済み重みを配布。",
+      "description": "2026-12-17にHugging Faceに掲載。配布元が学習に使わなかった12地域で比較したところ、フレア位置を点指定した17施設の平均IoUは公式版0.282、追加学習版0.656。1024角の画像を使用し、RTX 4090で再現手順を掲載。評価時の演算精度は未確認。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/data-desk/sam3-industrial/blob/0f85893dbe78c46960fdf0ff1b5a38e4d32f70db/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/data-desk/sam3-industrial/tree/0f85893dbe78c46960fdf0ff1b5a38e4d32f70db"
+        },
+        {
+          "label": "追加学習の範囲",
+          "url": "https://huggingface.co/data-desk/sam3-industrial/blob/0f85893dbe78c46960fdf0ff1b5a38e4d32f70db/training/README.md"
+        },
+        {
+          "label": "比較対象と採点方法",
+          "url": "https://huggingface.co/data-desk/sam3-industrial/blob/0f85893dbe78c46960fdf0ff1b5a38e4d32f70db/benchmarks/README.md"
+        }
+      ],
+      "checked_on": "2026-12-23"
+    },
+    {
+      "id": "qompass-sam3rs",
+      "name": "qompass · sam3rs",
+      "parent_ids": [
+        "sam3"
+      ],
+      "kind": "Rust推論例・配布ミラー",
+      "weights": "同梱のweights/model.safetensorsはMeta公式のSAM 3とGit LFSのSHA-256が一致。追加学習された重みは確認されていない。",
+      "description": "2026-12-17にHugging Faceに掲載。sam3rs向けのRust製CLIの例と入出力の確認用ファイルを収録。実行時の速度・精度は未検証。",
+      "sources": [
+        {
+          "label": "配布元のモデルカード",
+          "url": "https://huggingface.co/qompass/sam3rs/blob/92b72f1e3ce94f75d6fcc9a694ef96a369429f90/README.md"
+        },
+        {
+          "label": "配布ファイル",
+          "url": "https://huggingface.co/qompass/sam3rs/tree/92b72f1e3ce94f75d6fcc9a694ef96a369429f90"
+        },
+        {
+          "label": "Metaの配布ファイル",
+          "url": "https://huggingface.co/facebook/sam3/tree/3c879f39826c281e95690f02c7821c4de09afae7"
+        }
+      ],
+      "checked_on": "2026-12-23"
     }
   ],
   "communities": [
@@ -1678,8 +2330,8 @@
         "efficienttam-vit-ti",
         "efficienttam-vit-s"
       ],
-      "checked_on": "2026-12-16",
-      "description": "公式GitHubで846スター、47フォーク。未解決Issue 24件、オープンPR 0件。12月9日8:02〜16日8:02（日本時間）の新規Issue 0件、PR 0件。",
+      "checked_on": "2026-12-23",
+      "description": "公式GitHubで846スター、48フォーク。未解決Issue 24件、オープンPR 0件。12月16日8:04〜23日8:04（日本時間）の新規Issue 0件、PR 0件。",
       "sources": [
         {
           "label": "公式GitHub・統計",
@@ -1687,11 +2339,11 @@
         },
         {
           "label": "過去7日間の新規Issue",
-          "url": "https://github.com/yformer/EfficientTAM/issues?q=is%3Aissue%20created%3A2026-12-08T23%3A02%3A33Z..2026-12-15T23%3A02%3A33Z"
+          "url": "https://github.com/yformer/EfficientTAM/issues?q=is%3Aissue%20created%3A2026-12-15T23%3A04%3A44Z..2026-12-22T23%3A04%3A44Z"
         },
         {
           "label": "過去7日間の新規PR",
-          "url": "https://github.com/yformer/EfficientTAM/pulls?q=is%3Apr%20created%3A2026-12-08T23%3A02%3A33Z..2026-12-15T23%3A02%3A33Z"
+          "url": "https://github.com/yformer/EfficientTAM/pulls?q=is%3Apr%20created%3A2026-12-15T23%3A04%3A44Z..2026-12-22T23%3A04%3A44Z"
         },
         {
           "label": "リアルタイム追跡",
@@ -1712,8 +2364,8 @@
         "sam2-hiera-b-plus",
         "sam2-1-hiera-b-plus"
       ],
-      "checked_on": "2026-12-16",
-      "description": "公式GitHubで20,365スター、2,627フォーク。未解決Issue 424件、オープンPR 77件。12月9日8:02〜16日8:02（日本時間）の新規Issue 2件、PR 2件。Apple Silicon対応のPR #792は未マージで公開中。切り抜きマスクの符号化を効率化するPR #794は未マージで終了。",
+      "checked_on": "2026-12-23",
+      "description": "公式GitHubで20,408スター、2,634フォーク。未解決Issue 426件、オープンPR 78件。12月16日8:04〜23日8:04（日本時間）の新規Issue 2件、PR 1件。Tinyの設定差を報告したIssue #796が公開中。長い動画の読み込みで画像ファイルをすぐ閉じるPR #798と、Apple Silicon対応のPR #792は未マージ。",
       "sources": [
         {
           "label": "公式GitHub・統計",
@@ -1721,19 +2373,23 @@
         },
         {
           "label": "過去7日間の新規Issue",
-          "url": "https://github.com/facebookresearch/sam2/issues?q=is%3Aissue%20created%3A2026-12-08T23%3A02%3A33Z..2026-12-15T23%3A02%3A33Z"
+          "url": "https://github.com/facebookresearch/sam2/issues?q=is%3Aissue%20created%3A2026-12-15T23%3A04%3A44Z..2026-12-22T23%3A04%3A44Z"
         },
         {
           "label": "過去7日間の新規PR",
-          "url": "https://github.com/facebookresearch/sam2/pulls?q=is%3Apr%20created%3A2026-12-08T23%3A02%3A33Z..2026-12-15T23%3A02%3A33Z"
+          "url": "https://github.com/facebookresearch/sam2/pulls?q=is%3Apr%20created%3A2026-12-15T23%3A04%3A44Z..2026-12-22T23%3A04%3A44Z"
+        },
+        {
+          "label": "Issue #796・Tinyの設定差",
+          "url": "https://github.com/facebookresearch/sam2/issues/796"
+        },
+        {
+          "label": "PR #798・画像ファイルの解放",
+          "url": "https://github.com/facebookresearch/sam2/pull/798"
         },
         {
           "label": "PR #792・MPSでの画像／動画推論",
           "url": "https://github.com/facebookresearch/sam2/pull/792"
-        },
-        {
-          "label": "PR #794・切り抜き時のメモリ削減",
-          "url": "https://github.com/facebookresearch/sam2/pull/794"
         }
       ]
     },
@@ -1742,8 +2398,8 @@
         "sam3",
         "sam3-1"
       ],
-      "checked_on": "2026-12-16",
-      "description": "公式GitHubで12,560スター、1,912フォーク。未解決Issue 312件、オープンPR 95件。12月9日8:02〜16日8:02（日本時間）の新規Issue 6件、PR 2件。新規Issueのうち4件は重みへのアクセス申請関連。映像をショットごとに追跡する例（#680）と、面積情報がない場合のHOTA評価の修正（#683）は未マージ。公式mainではNMS、距離変換、損失関数の修正を確認。",
+      "checked_on": "2026-12-23",
+      "description": "公式GitHubで12,598スター、1,920フォーク。未解決Issue 317件、オープンPR 95件。12月16日8:04〜23日8:04（日本時間）の新規Issue 5件、PR 1件。新規Issueは5件とも重みへのアクセス再審査に関するもの。画像バッチに共通テキストを指定した際に各画像の結果を返すPR #690は未マージ。",
       "sources": [
         {
           "label": "公式GitHub・統計",
@@ -1751,31 +2407,15 @@
         },
         {
           "label": "過去7日間の新規Issue",
-          "url": "https://github.com/facebookresearch/sam3/issues?q=is%3Aissue%20created%3A2026-12-08T23%3A02%3A33Z..2026-12-15T23%3A02%3A33Z"
+          "url": "https://github.com/facebookresearch/sam3/issues?q=is%3Aissue%20created%3A2026-12-15T23%3A04%3A44Z..2026-12-22T23%3A04%3A44Z"
         },
         {
           "label": "過去7日間の新規PR",
-          "url": "https://github.com/facebookresearch/sam3/pulls?q=is%3Apr%20created%3A2026-12-08T23%3A02%3A33Z..2026-12-15T23%3A02%3A33Z"
+          "url": "https://github.com/facebookresearch/sam3/pulls?q=is%3Apr%20created%3A2026-12-15T23%3A04%3A44Z..2026-12-22T23%3A04%3A44Z"
         },
         {
-          "label": "PR #680・ショット単位の追跡例",
-          "url": "https://github.com/facebookresearch/sam3/pull/680"
-        },
-        {
-          "label": "PR #683・HOTA評価",
-          "url": "https://github.com/facebookresearch/sam3/pull/683"
-        },
-        {
-          "label": "公式修正・NMS",
-          "url": "https://github.com/facebookresearch/sam3/commit/a922b94a49a24e442a452361d1cc661bd969d2f4"
-        },
-        {
-          "label": "公式修正・距離変換",
-          "url": "https://github.com/facebookresearch/sam3/commit/e2ff460f9a4bc861835cecca90f2ce68bfe05c1f"
-        },
-        {
-          "label": "公式修正・Focal Loss",
-          "url": "https://github.com/facebookresearch/sam3/commit/1b68f15c23f3fa3c8d892706d7727b275037dd2e"
+          "label": "PR #690・画像バッチのテキスト指定",
+          "url": "https://github.com/facebookresearch/sam3/pull/690"
         }
       ]
     },
@@ -1783,8 +2423,8 @@
       "model_ids": [
         "sam-vit-h"
       ],
-      "checked_on": "2026-12-16",
-      "description": "公式GitHubで55,255スター、6,420フォーク。未解決Issue 537件、オープンPR 70件。12月9日8:02〜16日8:02（日本時間）の新規Issue 0件、PR 0件。",
+      "checked_on": "2026-12-23",
+      "description": "公式GitHubで55,316スター、6,434フォーク。未解決Issue 537件、オープンPR 71件。12月16日8:04〜23日8:04（日本時間）の新規Issue 0件、PR 1件。自動マスク生成の処理順や既存出力先の扱い、バッチサイズの検証を改善するPR #883は未マージ。",
       "sources": [
         {
           "label": "公式GitHub・統計",
@@ -1792,11 +2432,15 @@
         },
         {
           "label": "過去7日間の新規Issue",
-          "url": "https://github.com/facebookresearch/segment-anything/issues?q=is%3Aissue%20created%3A2026-12-08T23%3A02%3A33Z..2026-12-15T23%3A02%3A33Z"
+          "url": "https://github.com/facebookresearch/segment-anything/issues?q=is%3Aissue%20created%3A2026-12-15T23%3A04%3A44Z..2026-12-22T23%3A04%3A44Z"
         },
         {
           "label": "過去7日間の新規PR",
-          "url": "https://github.com/facebookresearch/segment-anything/pulls?q=is%3Apr%20created%3A2026-12-08T23%3A02%3A33Z..2026-12-15T23%3A02%3A33Z"
+          "url": "https://github.com/facebookresearch/segment-anything/pulls?q=is%3Apr%20created%3A2026-12-15T23%3A04%3A44Z..2026-12-22T23%3A04%3A44Z"
+        },
+        {
+          "label": "PR #883・自動マスク生成",
+          "url": "https://github.com/facebookresearch/segment-anything/pull/883"
         }
       ]
     }
